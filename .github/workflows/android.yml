@@ -20,17 +20,26 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android SDK 33
         run: |
-          if [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/android" ]; then
-            "$ANDROID_HOME/cmdline-tools/latest/bin/android" sdk install "platforms/android-33"
-            "$ANDROID_HOME/cmdline-tools/latest/bin/android" sdk install "build-tools/33.0.2"
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          export ANDROID_HOME="$SDK_ROOT"
+          export ANDROID_SDK_ROOT="$SDK_ROOT"
+          CLI="$SDK_ROOT/cmdline-tools/latest/bin/android"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses > /dev/null || true
+          fi
+          if [ -x "$CLI" ]; then
+            "$CLI" sdk install "platforms/android-33"
+            "$CLI" sdk install "build-tools/33.0.2"
+          elif [ -x "$SDKMANAGER" ]; then
+            "$SDKMANAGER" "platforms;android-33" "build-tools;33.0.2"
           else
-            yes | sdkmanager --licenses > /dev/null || true
-            sdkmanager "platforms;android-33" "build-tools;33.0.2"
+            echo "Android SDK command-line tools not found in $SDK_ROOT" >&2
+            exit 1
           fi
 
       - name: Set up JDK 11 for Gradle
