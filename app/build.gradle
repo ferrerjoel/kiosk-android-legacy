@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.kiosk.panel'
+    compileSdk 33
+    buildToolsVersion '33.0.2'
+
+    defaultConfig {
+        applicationId 'com.kiosk.panel'
+        minSdk 19
+        targetSdk 30
+        versionCode 1
+        versionName '1.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    signingConfigs {
+        release {
+            storeFile rootProject.file(System.getenv('KEYSTORE_FILE') ?: (project.findProperty('KEYSTORE_FILE') ?: 'release.jks'))
+            storePassword System.getenv('KEYSTORE_PASSWORD') ?: (project.findProperty('KEYSTORE_PASSWORD') ?: '')
+            keyAlias System.getenv('KEY_ALIAS') ?: (project.findProperty('KEY_ALIAS') ?: 'kiosk')
+            keyPassword System.getenv('KEY_PASSWORD') ?: (project.findProperty('KEY_PASSWORD') ?: '')
+            v1SigningEnabled true
+            v2SigningEnabled false
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    lint {
+        disable 'ExpiredTargetSdkVersion'
+    }
+}

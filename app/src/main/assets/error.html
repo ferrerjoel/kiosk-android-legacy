@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sin conexión</title>
+<style>
+html,body{margin:0;height:100%;background:#000;color:#fff;font-family:sans-serif;}
+body{display:flex;align-items:center;justify-content:center;text-align:center;}
+.box{padding:24px;max-width:90%;}
+.clock{font-size:96px;font-weight:300;letter-spacing:4px;line-height:1.05;}
+.date{font-size:26px;color:#bdbdbd;margin-top:6px;}
+.title{font-size:30px;font-weight:600;margin-top:44px;color:#ffb74d;}
+.code{font-size:24px;margin-top:14px;font-family:monospace;}
+.desc{font-size:20px;color:#bdbdbd;margin-top:10px;}
+.url{font-size:16px;color:#888;margin-top:14px;word-break:break-all;}
+</style>
+</head>
+<body>
+<div class="box">
+<div id="clock" class="clock">--:--:--</div>
+<div id="date" class="date"></div>
+<div class="title">Sin conexión con la página</div>
+<div class="code">Código: __ERROR_CODE__</div>
+<div class="desc">__ERROR_DESC__</div>
+<div class="url">__URL__</div>
+</div>
+<script>
+function pad(n){
+return n<10?"0"+n:""+n;
+}
+var days=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+var months=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+function tick(){
+var now=new Date();
+document.getElementById("clock").textContent=pad(now.getHours())+":"+pad(now.getMinutes())+":"+pad(now.getSeconds());
+document.getElementById("date").textContent=days[now.getDay()]+", "+now.getDate()+" de "+months[now.getMonth()]+" de "+now.getFullYear();
+}
+tick();
+setInterval(tick,1000);
+</script>
+</body>
+</html>
