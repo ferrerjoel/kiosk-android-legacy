@@ -156,7 +156,7 @@ jarsigner -verify app/build/outputs/apk/release/app-release.apk
 
 ### 3. GitHub Actions secrets
 
-The workflow `.github/workflows/android.yml` runs `./gradlew assembleRelease`, signs with repository secrets and uploads the APK as an artifact. Add these repository secrets:
+The workflow `.github/workflows/android.yml` runs `./gradlew assembleRelease`, signs with repository secrets and uploads the APK as an artifact. The runner switches to JDK 17 only while running `setup-android` and the current Android SDK tools, which require JDK 17 or newer. It then switches to JDK 11 for the Gradle build. Add these repository secrets:
 
 - `KEYSTORE_BASE64`: base64 text of `release.jks`
 - `KEYSTORE_PASSWORD`
